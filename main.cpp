@@ -304,9 +304,44 @@ int main()
         );
 
         glDrawArrays(GL_TRIANGLES, 0, 36);
+        // ANTEBRACO
 
+        glm::mat4 antebraco = braco;
 
+        // desloca ate a ponta do braco
+        antebraco = glm::translate(
+            antebraco,
+            glm::vec3(0.0f, 1.5f, 0.0f)
+        );
 
+        // rotacao local do antebraco
+        antebraco = glm::rotate(
+            antebraco,
+            forearmAngle,
+            glm::vec3(0.0f, 0.0f, 1.0f)
+        );
+
+        // geometria visivel do antebraco
+        glm::mat4 antebracoDraw = antebraco;
+
+        antebracoDraw = glm::translate(
+            antebracoDraw,
+            glm::vec3(0.0f, 0.6f, 0.0f)
+        );
+
+        antebracoDraw = glm::scale(
+            antebracoDraw,
+            glm::vec3(0.25f, 1.2f, 0.25f)
+        );
+
+        glUniformMatrix4fv(
+            modelLoc,
+            1,
+            GL_FALSE,
+            glm::value_ptr(antebracoDraw)
+        );
+
+        glDrawArrays(GL_TRIANGLES, 0, 36);
 
 
         glfwSwapBuffers(window);
